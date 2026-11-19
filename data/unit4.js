@@ -27,6 +27,7 @@ window.APUSH.units[4] = {
     {
       year: "1800",
       title: "Election of 1800 — the \"Revolution of 1800\"",
+      wiki: "1800 United States presidential election",
       era: "jefferson",
       themes: ["PCE"],
       key: true,
@@ -38,6 +39,8 @@ window.APUSH.units[4] = {
     {
       year: "1803",
       title: "Marbury v. Madison",
+      wiki: "Marbury v. Madison",
+      imageWiki: "John Marshall",
       era: "jefferson",
       themes: ["PCE"],
       key: true,
@@ -49,6 +52,7 @@ window.APUSH.units[4] = {
     {
       year: "1803",
       title: "Louisiana Purchase",
+      wiki: "Louisiana Purchase",
       era: "jefferson",
       themes: ["GEO", "PCE", "WOR"],
       key: true,
@@ -60,6 +64,7 @@ window.APUSH.units[4] = {
     {
       year: "1804–1806",
       title: "Lewis and Clark Expedition",
+      wiki: "Lewis and Clark Expedition",
       era: "jefferson",
       themes: ["GEO", "MIG"],
       summary:
@@ -70,6 +75,8 @@ window.APUSH.units[4] = {
     {
       year: "1807",
       title: "Embargo Act",
+      wiki: "Embargo Act of 1807",
+      imageWiki: "Thomas Jefferson",
       era: "jefferson",
       themes: ["WOR", "WXT"],
       summary:
@@ -80,6 +87,7 @@ window.APUSH.units[4] = {
     {
       year: "1812–1815",
       title: "War of 1812",
+      wiki: "War of 1812",
       era: "jefferson",
       themes: ["WOR", "NAT"],
       key: true,
@@ -91,6 +99,7 @@ window.APUSH.units[4] = {
     {
       year: "1814–1815",
       title: "Hartford Convention",
+      wiki: "Hartford Convention",
       era: "jefferson",
       themes: ["PCE"],
       summary:
@@ -101,6 +110,7 @@ window.APUSH.units[4] = {
     {
       year: "1816–1824",
       title: "Era of Good Feelings",
+      wiki: "Era of Good Feelings",
       era: "nationalism",
       themes: ["PCE", "NAT"],
       summary:
@@ -111,6 +121,8 @@ window.APUSH.units[4] = {
     {
       year: "1816",
       title: "Henry Clay's American System",
+      wiki: "American System (economic plan)",
+      imageWiki: "Henry Clay",
       era: "nationalism",
       themes: ["WXT", "PCE"],
       key: true,
@@ -122,6 +134,8 @@ window.APUSH.units[4] = {
     {
       year: "1819",
       title: "McCulloch v. Maryland",
+      wiki: "McCulloch v. Maryland",
+      imageWiki: "Second Bank of the United States",
       era: "nationalism",
       themes: ["PCE"],
       key: true,
@@ -133,6 +147,8 @@ window.APUSH.units[4] = {
     {
       year: "1819",
       title: "Panic of 1819",
+      wiki: "Panic of 1819",
+      imageWiki: "James Monroe",
       era: "nationalism",
       themes: ["WXT"],
       summary:
@@ -143,6 +159,7 @@ window.APUSH.units[4] = {
     {
       year: "1819",
       title: "Adams-Onís Treaty",
+      wiki: "Adams–Onís Treaty",
       era: "nationalism",
       themes: ["WOR", "GEO"],
       summary:
@@ -153,6 +170,8 @@ window.APUSH.units[4] = {
     {
       year: "1820",
       title: "Missouri Compromise",
+      wiki: "Missouri Compromise",
+      imageWiki: "Henry Clay",
       era: "nationalism",
       themes: ["PCE", "GEO", "SOC"],
       key: true,
@@ -164,6 +183,7 @@ window.APUSH.units[4] = {
     {
       year: "1823",
       title: "Monroe Doctrine",
+      wiki: "Monroe Doctrine",
       era: "nationalism",
       themes: ["WOR"],
       key: true,
@@ -175,6 +195,8 @@ window.APUSH.units[4] = {
     {
       year: "1824",
       title: "Gibbons v. Ogden",
+      wiki: "Gibbons v. Ogden",
+      imageWiki: "John Marshall",
       era: "nationalism",
       themes: ["PCE", "WXT"],
       summary:
@@ -185,6 +207,7 @@ window.APUSH.units[4] = {
     {
       year: "1807",
       title: "Fulton's Steamboat (Clermont)",
+      wiki: "North River Steamboat",
       era: "market",
       themes: ["WXT"],
       summary:
@@ -195,6 +218,7 @@ window.APUSH.units[4] = {
     {
       year: "1811–1830s",
       title: "National Road",
+      wiki: "National Road",
       era: "market",
       themes: ["WXT", "MIG"],
       summary:
@@ -205,6 +229,7 @@ window.APUSH.units[4] = {
     {
       year: "1793 → 1810s",
       title: "Cotton Gin & Interchangeable Parts",
+      wiki: "Cotton gin",
       era: "market",
       themes: ["WXT", "SOC"],
       key: true,
@@ -216,6 +241,7 @@ window.APUSH.units[4] = {
     {
       year: "1820s–1840s",
       title: "Lowell Mills & the Factory System",
+      wiki: "Lowell mill girls",
       era: "market",
       themes: ["WXT", "SOC"],
       summary:
@@ -226,6 +252,7 @@ window.APUSH.units[4] = {
     {
       year: "1825",
       title: "Erie Canal Completed",
+      wiki: "Erie Canal",
       era: "market",
       themes: ["WXT", "GEO"],
       key: true,
@@ -237,6 +264,7 @@ window.APUSH.units[4] = {
     {
       year: "1830s–1840s",
       title: "Railroads, Telegraph & Farm Machines",
+      wiki: "Electrical telegraph",
       era: "market",
       themes: ["WXT"],
       summary:
@@ -247,6 +275,7 @@ window.APUSH.units[4] = {
     {
       year: "1840s",
       title: "Irish & German Immigration and Nativism",
+      wiki: "Great Famine (Ireland)",
       era: "market",
       themes: ["MIG", "SOC"],
       summary:
@@ -257,6 +286,8 @@ window.APUSH.units[4] = {
     {
       year: "1824",
       title: "Election of 1824 — the \"Corrupt Bargain\"",
+      wiki: "1824 United States presidential election",
+      imageWiki: "John Quincy Adams",
       era: "jackson",
       themes: ["PCE"],
       key: true,
@@ -268,6 +299,8 @@ window.APUSH.units[4] = {
     {
       year: "1828",
       title: "Tariff of Abominations",
+      wiki: "Tariff of 1828",
+      imageWiki: "John C. Calhoun",
       era: "jackson",
       themes: ["PCE", "WXT"],
       summary:
@@ -278,6 +311,7 @@ window.APUSH.units[4] = {
     {
       year: "1828",
       title: "Election of Andrew Jackson",
+      wiki: "Andrew Jackson",
       era: "jackson",
       themes: ["PCE", "NAT"],
       key: true,
@@ -289,6 +323,8 @@ window.APUSH.units[4] = {
     {
       year: "1830",
       title: "Indian Removal Act",
+      wiki: "Indian Removal Act",
+      imageWiki: "Trail of Tears",
       era: "jackson",
       themes: ["MIG", "PCE", "GEO"],
       key: true,
@@ -300,6 +336,8 @@ window.APUSH.units[4] = {
     {
       year: "1831–1832",
       title: "Cherokee Nation v. Georgia & Worcester v. Georgia",
+      wiki: "Worcester v. Georgia",
+      imageWiki: "Cherokee Nation (1794–1907)",
       era: "jackson",
       themes: ["PCE", "MIG"],
       summary:
@@ -310,6 +348,7 @@ window.APUSH.units[4] = {
     {
       year: "1832",
       title: "Nullification Crisis",
+      wiki: "Nullification crisis",
       era: "jackson",
       themes: ["PCE"],
       key: true,
@@ -321,6 +360,7 @@ window.APUSH.units[4] = {
     {
       year: "1832–1836",
       title: "The Bank War",
+      wiki: "Bank War",
       era: "jackson",
       themes: ["PCE", "WXT"],
       key: true,
@@ -332,6 +372,7 @@ window.APUSH.units[4] = {
     {
       year: "1834",
       title: "Rise of the Whig Party (Second Party System)",
+      wiki: "Whig Party (United States)",
       era: "jackson",
       themes: ["PCE"],
       summary:
@@ -342,6 +383,7 @@ window.APUSH.units[4] = {
     {
       year: "1836–1837",
       title: "Specie Circular & Panic of 1837",
+      wiki: "Panic of 1837",
       era: "jackson",
       themes: ["WXT"],
       summary:
@@ -352,6 +394,7 @@ window.APUSH.units[4] = {
     {
       year: "1838–1839",
       title: "Trail of Tears",
+      wiki: "Trail of Tears",
       era: "jackson",
       themes: ["MIG", "SOC"],
       key: true,
@@ -363,6 +406,7 @@ window.APUSH.units[4] = {
     {
       year: "1800–1840s",
       title: "Second Great Awakening",
+      wiki: "Second Great Awakening",
       era: "reform",
       themes: ["ARC", "SOC"],
       key: true,
@@ -374,6 +418,7 @@ window.APUSH.units[4] = {
     {
       year: "1820s–1840s",
       title: "Temperance, Education & Asylum Reform",
+      wiki: "Dorothea Dix",
       era: "reform",
       themes: ["SOC"],
       summary:
@@ -384,6 +429,7 @@ window.APUSH.units[4] = {
     {
       year: "1831",
       title: "The Liberator & Nat Turner's Rebellion",
+      wiki: "The Liberator (newspaper)",
       era: "reform",
       themes: ["SOC", "PCE"],
       key: true,
@@ -395,6 +441,7 @@ window.APUSH.units[4] = {
     {
       year: "1830s–1840s",
       title: "Abolitionist Voices: Douglass & the Grimkés",
+      wiki: "Frederick Douglass",
       era: "reform",
       themes: ["SOC", "NAT"],
       summary:
@@ -405,6 +452,7 @@ window.APUSH.units[4] = {
     {
       year: "1830s–1840s",
       title: "Transcendentalism, Utopias & Hudson River School",
+      wiki: "Hudson River School",
       era: "reform",
       themes: ["ARC"],
       summary:
@@ -415,6 +463,7 @@ window.APUSH.units[4] = {
     {
       year: "1848",
       title: "Seneca Falls Convention",
+      wiki: "Seneca Falls Convention",
       era: "reform",
       themes: ["SOC", "NAT"],
       key: true,
