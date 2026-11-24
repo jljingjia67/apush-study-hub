@@ -302,6 +302,77 @@ mark { background: color-mix(in srgb, var(--gold) 32%, transparent); color: inhe
 .outline b { color: var(--ink); display: block; font-family: var(--f-display); }
 .stack { display: grid; gap: 18px; }
 
+/* ---------- Quiz notes ---------- */
+.chain { list-style: none; padding: 0; margin: 0; counter-reset: c; }
+.chain li { position: relative; padding: 0 0 12px 34px; color: var(--ink-2); }
+.chain li::before {
+  counter-increment: c; content: counter(c); position: absolute; left: 0; top: 1px; width: 22px; height: 22px;
+  border-radius: 50%; background: var(--seal); color: var(--card); font: 700 12px/22px var(--f-ui); text-align: center;
+}
+.chain li:not(:last-child)::after { content: ""; position: absolute; left: 10px; top: 25px; bottom: 2px; width: 2px; background: var(--rule); }
+.seg { display: flex; gap: 0; }
+.seg .toggle { border-radius: 0; margin-left: -1px; }
+.seg .toggle:first-child { border-radius: 4px 0 0 4px; margin-left: 0; }
+.seg .toggle:last-child { border-radius: 0 4px 4px 0; }
+.search[hidden] { display: none; }
+.quiz-body { padding-bottom: 50px; }
+.toc { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 6px 18px; margin: 0 0 26px; font: 14px var(--f-ui); }
+.toc a { text-decoration: none; color: var(--ink-2); padding: 6px 0; border-bottom: 1px dotted var(--rule); display: flex; gap: 10px; }
+.toc a:hover { color: var(--seal); }
+.toc span { font: 700 14px var(--f-display); color: var(--seal); min-width: 30px; }
+.note { margin-bottom: 18px; scroll-margin-top: 84px; border-top: 3px solid var(--era); }
+.note-head { display: flex; gap: 14px; align-items: center; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--rule-soft); }
+.note-num { font: 700 30px/1 var(--f-display); color: var(--era); min-width: 44px; text-align: center; }
+.note-head h3 { font-size: 22px; margin: 0; }
+.note-head small { font: 500 12px var(--f-ui); color: var(--muted); letter-spacing: .04em; }
+.note-list li { margin: 9px 0; line-height: 1.6; }
+.note-list li.sub { list-style: none; margin: 4px 0 4px 18px; position: relative; }
+.note-list li.sub::before { content: "→"; position: absolute; left: -20px; color: var(--seal); }
+.note-list b { color: var(--ink); }
+
+.term-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; font: 14px var(--f-ui); color: var(--muted); flex-wrap: wrap; }
+.term-head p { margin: 0; }
+.terms { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+.term {
+  all: unset; box-sizing: border-box; display: block; background: var(--card); border: 1px solid var(--rule); border-radius: 4px;
+  padding: 16px 18px; box-shadow: var(--shadow); min-height: 120px; font: 15.5px/1.5 var(--f-body); color: var(--ink-2);
+}
+.term-front small { display: block; font: italic 700 14px var(--f-display); color: var(--seal); }
+.term-front b { display: block; font: 700 18px/1.25 var(--f-display); color: var(--ink); margin: 2px 0 8px; }
+.terms.flash .term { cursor: pointer; display: grid; place-items: center; text-align: center; transition: border-color .15s; }
+.terms.flash .term:hover, .terms.flash .term:focus-visible { border-color: var(--seal); }
+.terms.flash .term-back { display: none; }
+.terms.flash .term.flipped { background: var(--seal-soft); border-color: var(--seal); }
+.terms.flash .term.flipped .term-front { display: none; }
+.terms.flash .term.flipped .term-back { display: block; color: var(--ink); }
+.term:focus-visible { outline: 2px solid var(--seal); outline-offset: 2px; }
+
+.quiz-score { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; padding: 16px 22px; font: 15px var(--f-ui); color: var(--muted); }
+.quiz-score b { font: 700 24px var(--f-display); color: var(--ink); margin-right: 6px; }
+.mcq-list { list-style: none; padding: 0; margin: 0; counter-reset: q; }
+.mcq { margin-bottom: 14px; }
+.mcq-q { color: var(--ink) !important; font-weight: 600; margin: 0 0 12px !important; }
+.mcq-q::before { counter-increment: q; content: counter(q) ". "; color: var(--seal); font-family: var(--f-display); }
+.choices { display: grid; gap: 7px; }
+.choice {
+  display: flex; gap: 12px; align-items: center; text-align: left; width: 100%; cursor: pointer;
+  background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; padding: 10px 14px;
+  font: 15.5px/1.45 var(--f-body); color: var(--ink);
+}
+.choice:hover:not([disabled]) { border-color: var(--ink-2); }
+.choice .letter { font: 700 13px var(--f-ui); width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--rule); display: grid; place-items: center; flex: 0 0 auto; color: var(--ink-2); }
+.choice[disabled] { cursor: default; }
+.choice.right { background: var(--ok-soft); border-color: var(--ok); }
+.choice.right .letter { background: var(--ok); border-color: var(--ok); color: var(--card); }
+.choice.wrong { background: var(--seal-soft); border-color: var(--seal); }
+.choice.wrong .letter { background: var(--seal); border-color: var(--seal); color: var(--card); }
+.choice.dim { opacity: .55; }
+.saq-title { font-size: 26px; margin: 34px 0 4px; }
+.saq-note { color: var(--ink-2); margin: 0 0 14px; }
+.saq { margin-bottom: 10px; padding: 16px 22px; }
+.saq summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+.saq summary::marker { color: var(--seal); }
+
 .site-footer { border-top: 1px solid var(--rule); padding: 26px 0 44px; color: var(--muted); font: 13px var(--f-ui); text-align: center; }
 .site-footer p { margin: 4px 0; }
 
@@ -322,6 +393,14 @@ mark { background: color-mix(in srgb, var(--gold) 32%, transparent); color: inhe
   .toolbar .select { width: 100%; min-width: 0; }
   .result-count { grid-column: 1 / -1; margin-left: 0; }
   .stat { padding: 2px 12px; }
+  .quiz-bar .seg { grid-column: 1 / -1; }
+  .seg .toggle { flex: 1; padding: 0 6px; }
+  .panel.note { padding: 18px 16px; }
+  .note-list { padding-left: 18px; }
+}
+@media (max-width: 520px) {
+  .brand-text { display: none; }
+  .top-nav a { padding: 8px 8px; font-size: 13.5px; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }

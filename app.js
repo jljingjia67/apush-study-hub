@@ -3,9 +3,11 @@
   const units = APUSH.units || {};
   const essays = APUSH.essays || {};
   const images = APUSH.images || {};
+  const quizzes = APUSH.quizzes || {};
+  const QUIZ_LIST = Object.values(quizzes).sort((a, b) => a.chapter - b.chapter);
   const app = document.getElementById("app");
 
-  const ROMAN = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"];
+  const ROMAN = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV"];
   const UNIT_LIST = [
     { n: 1, range: "1491–1607" },
     { n: 2, range: "1607–1754" },
@@ -45,6 +47,9 @@
   const startYear = (y) => { const m = String(y).match(/\d{4}/); return m ? parseInt(m[0], 10) : 0; };
   const wikiUrl = (t) => "https://en.wikipedia.org/wiki/" + encodeURIComponent(t.replace(/ /g, "_"));
   const fileUrl = (f) => "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(f.replace(/ /g, "_"));
+
+  // **bold** after escaping; optional search highlight
+  const rich = (text, q) => highlight(text, q).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
 
   function highlight(text, q) {
     const safe = esc(text);
@@ -282,12 +287,153 @@
     score();
   }
 
+  // ---------- Quiz notes view ----------
+  function renderQuiz(id) {
+    setNav("quizzes");
+    const quiz = quizzes[id];
+    const tabs = QUIZ_LIST.map((z) => `<a class="essay-tab ${z.id === id ? "active" : ""}" href="#quiz-${z.id}"><b>Ch. ${z.chapter}</b><small>${esc(z.title)}</small></a>`).join("");
+    if (!quiz) {
+      app.innerHTML = `<nav class="essay-tabs">${tabs}</nav><div class="empty"><h2>No notes for that quiz yet</h2></div>`;
+      return;
+    }
+    store.set("apush-last-quiz", id);
+    const mode = store.get("apush-quiz-mode", "notes");
+    const ansKey = "apush-quiz-" + id;
+    let answers = store.get(ansKey, {});
+
+    const noteHtml = (b, q) => b.startsWith("→")
+      ? `<li class="sub">${rich(b.replace(/^→\s*/, ""), q)}</li>`
+      : `<li>${rich(b, q)}</li>`;
+
+    app.innerHTML = `
+      <nav class="essay-tabs">${tabs}</nav>
+      <section class="hero">
+        <div class="eyebrow">Chapter ${quiz.chapter} Quiz · Unit ${ROMAN[quiz.unit]} · ${esc(quiz.range)}</div>
+        <h1>${esc(quiz.title)}</h1>
+        <div class="flourish"><span>✦</span></div>
+        <div class="hero-stats">
+          <div class="stat"><b>${quiz.sections.length}</b>Sections</div>
+          <div class="stat"><b>${quiz.terms.length}</b>Key terms</div>
+          <div class="stat"><b>${quiz.questions.length + quiz.saqs.length}</b>Practice Qs</div>
+        </div>
+      </section>
+      <section class="overview">
+        <div class="panel"><h3>The chapter in brief</h3><p class="dropcap">${esc(quiz.summary)}</p></div>
+        <div class="panel"><h3>The big picture</h3><ol class="chain">${quiz.bigPicture.map((b) => `<li>${esc(b)}</li>`).join("")}</ol></div>
+      </section>
+      <div class="toolbar quiz-bar">
+        <div class="seg" role="tablist">
+          <button class="toggle" data-mode="notes">Notes</button>
+          <button class="toggle" data-mode="terms">Key terms</button>
+          <button class="toggle" data-mode="practice">Practice quiz</button>
+        </div>
+        <input class="search" type="search" placeholder="Search the notes…" aria-label="Search notes" />
+        <span class="result-count" aria-live="polite"></span>
+      </div>
+      <section class="quiz-body"></section>`;
+
+    const body = app.querySelector(".quiz-body");
+    const search = app.querySelector(".search");
+    const count = app.querySelector(".result-count");
+    const state = { mode, q: "", flash: true };
+
+    function drawNotes() {
+      const q = state.q.trim().toLowerCase();
+      const hit = (t) => !q || t.toLowerCase().includes(q);
+      const secs = quiz.sections.map((s, i) => ({ ...s, i, list: hit(s.title) ? s.bullets : s.bullets.filter(hit) })).filter((s) => s.list.length);
+      count.textContent = q ? `${secs.reduce((n, s) => n + s.list.length, 0)} matching notes` : "";
+      body.innerHTML = !secs.length ? `<p class="empty">Nothing matches. Try another word.</p>` : `
+        ${q ? "" : `<nav class="toc">${quiz.sections.map((s, i) => `<a href="#" data-jump="${i}"><span>${ROMAN[i + 1] || i + 1}</span>${esc(s.title)}</a>`).join("")}</nav>`}
+        ${secs.map((s) => `
+          <article class="panel note" id="note-${s.i}" style="--era:var(--e${s.i % 6})">
+            <div class="note-head"><span class="note-num">${ROMAN[s.i + 1] || s.i + 1}</span><div><h3>${highlight(s.title, state.q.trim())}</h3><small>${esc(s.range)}</small></div></div>
+            <ul class="note-list">${s.list.map((b) => noteHtml(b, state.q.trim())).join("")}</ul>
+          </article>`).join("")}`;
+    }
+
+    function drawTerms() {
+      const q = state.q.trim().toLowerCase();
+      const list = quiz.terms.filter((t) => !q || (t.term + " " + t.def + " " + t.year).toLowerCase().includes(q));
+      count.textContent = `${list.length} of ${quiz.terms.length} terms`;
+      body.innerHTML = `
+        <div class="term-head">
+          <p>${state.flash ? "Flashcard mode: tap a card to flip it." : "Showing all definitions."}</p>
+          <button class="btn" data-flash>${state.flash ? "Show all definitions" : "Flashcard mode"}</button>
+        </div>
+        <div class="terms ${state.flash ? "flash" : ""}">
+          ${list.map((t) => `<button class="term" type="button">
+            <span class="term-front"><small>${esc(t.year)}</small><b>${highlight(t.term, state.q.trim())}</b></span>
+            <span class="term-back">${highlight(t.def, state.q.trim())}</span>
+          </button>`).join("") || `<p class="empty">No terms match.</p>`}
+        </div>`;
+    }
+
+    function drawPractice() {
+      count.textContent = "";
+      const done = quiz.questions.filter((_, i) => answers[i] != null).length;
+      const right = quiz.questions.filter((x, i) => answers[i] === x.answer).length;
+      body.innerHTML = `
+        <div class="quiz-score panel">
+          <div><b>${right} / ${quiz.questions.length}</b> correct · ${done} answered</div>
+          <button class="btn" data-reset>Start over</button>
+        </div>
+        <ol class="mcq-list">
+          ${quiz.questions.map((x, i) => {
+            const a = answers[i];
+            return `<li class="panel mcq ${a != null ? "answered" : ""}" data-q="${i}">
+              <p class="mcq-q">${esc(x.q)}</p>
+              <div class="choices">${x.choices.map((c, j) => {
+                const cls = a == null ? "" : j === x.answer ? "right" : j === a ? "wrong" : "dim";
+                return `<button class="choice ${cls}" data-c="${j}" ${a != null ? "disabled" : ""}><span class="letter">${"ABCD"[j]}</span>${esc(c)}</button>`;
+              }).join("")}</div>
+              ${a != null ? `<div class="why-inner"><b>${a === x.answer ? "Correct" : "Not quite"}</b>${esc(x.why)}</div>` : ""}
+            </li>`;
+          }).join("")}
+        </ol>
+        <h2 class="saq-title">Short-answer practice</h2>
+        <p class="saq-note">Write your answer first, then compare. A good SAQ answer is 2–3 sentences: answer the question, then back it up with specific evidence.</p>
+        ${quiz.saqs.map((s) => `<details class="panel saq"><summary>${esc(s.prompt)}</summary><div class="why-inner"><b>Sample answer</b>${esc(s.answer)}</div></details>`).join("")}`;
+    }
+
+    function draw() {
+      app.querySelectorAll("[data-mode]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.mode === state.mode));
+      search.hidden = state.mode === "practice";
+      search.placeholder = state.mode === "terms" ? "Search key terms…" : "Search the notes…";
+      ({ notes: drawNotes, terms: drawTerms, practice: drawPractice })[state.mode]();
+    }
+
+    app.querySelectorAll("[data-mode]").forEach((b) => b.addEventListener("click", () => {
+      state.mode = b.dataset.mode; store.set("apush-quiz-mode", state.mode); draw();
+      const bar = app.querySelector(".quiz-bar");
+      const top = bar.getBoundingClientRect().top + window.scrollY - 64;
+      if (window.scrollY > top) window.scrollTo({ top, behavior: "auto" });
+    }));
+    search.addEventListener("input", () => { state.q = search.value; draw(); });
+    body.addEventListener("click", (ev) => {
+      const jump = ev.target.closest("[data-jump]");
+      if (jump) { ev.preventDefault(); document.getElementById("note-" + jump.dataset.jump)?.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+      if (ev.target.closest("[data-flash]")) { state.flash = !state.flash; draw(); return; }
+      const term = ev.target.closest(".terms.flash .term");
+      if (term) { term.classList.toggle("flipped"); return; }
+      if (ev.target.closest("[data-reset]")) { answers = {}; store.set(ansKey, answers); draw(); return; }
+      const choice = ev.target.closest(".choice:not([disabled])");
+      if (choice) {
+        const qi = choice.closest(".mcq").dataset.q;
+        answers[qi] = parseInt(choice.dataset.c, 10); store.set(ansKey, answers);
+        const y = window.scrollY; draw(); window.scrollTo(0, y);
+      }
+    });
+    draw();
+  }
+
   // ---------- Router ----------
   function route() {
     const h = location.hash.replace("#", "");
     const m = h.match(/^unit-(\d)$/);
     if (m) renderUnit(parseInt(m[1], 10));
     else if (["saq", "dbq", "leq"].includes(h)) renderEssay(h);
+    else if (h.startsWith("quiz-")) renderQuiz(h.slice(5));
+    else if (h === "quizzes") renderQuiz(quizzes[store.get("apush-last-quiz")] ? store.get("apush-last-quiz") : (QUIZ_LIST[0] || {}).id);
     else renderUnit(store.get("apush-last-unit", FIRST_UNIT));
     window.scrollTo(0, 0);
   }
