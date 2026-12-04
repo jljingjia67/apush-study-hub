@@ -1,2 +1,6 @@
 .DS_Store
 .claude/
+
+# Textbook PDF stays local
+textbook/
+*.pdf
