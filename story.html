@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Unit 5 Story Mode</title>
+<meta name="description" content="A narrated, animated walk-through of APUSH Unit 5 (1844–1877): the road to the Civil War, the war, and Reconstruction." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%238e2c1d'/><text x='16' y='21' font-family='Georgia' font-size='13' font-weight='700' fill='%23f6e9d9' text-anchor='middle'>US</text></svg>" />
+<style>
+:root{
+  --paper:#f2e9d6;--paper-2:#e9dec6;--card:#fbf6ea;--ink:#2a2119;--ink-2:#54473a;--muted:#8a7b68;
+  --rule:#cdbd9e;--seal:#8e2c1d;--seal-soft:#f1ddd3;--gold:#9c7a2e;--ok:#3d6b45;--ok-soft:#dfe9d6;
+  --union:#2c4a6e;--csa:#8a5a2b;--bad:#a3342a;
+  --f-display:"Playfair Display",Georgia,serif;--f-body:"Source Serif 4",Georgia,serif;
+  --f-ui:"Inter",system-ui,-apple-system,sans-serif;--f-fell:"IM Fell English SC",Georgia,serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#17130e;--paper-2:#201a13;--card:#221b14;--ink:#efe4cc;--ink-2:#cfc1a6;--muted:#9a8b74;
+  --rule:#3d3226;--seal:#d9775f;--seal-soft:#3a221b;--gold:#d4ad5a;--ok:#86b98d;--ok-soft:#1f2c20;
+  --union:#7ea3cf;--csa:#d9a24e;--bad:#e07a6c;}}
+:root[data-theme="dark"]{
+  --paper:#17130e;--paper-2:#201a13;--card:#221b14;--ink:#efe4cc;--ink-2:#cfc1a6;--muted:#9a8b74;
+  --rule:#3d3226;--seal:#d9775f;--seal-soft:#3a221b;--gold:#d4ad5a;--ok:#86b98d;--ok-soft:#1f2c20;
+  --union:#7ea3cf;--csa:#d9a24e;--bad:#e07a6c;}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--paper);color:var(--ink);font:17px/1.55 var(--f-body);-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;border-bottom:1px solid var(--rule)}
+.top a{color:var(--ink-2);font:500 14px var(--f-ui);text-decoration:none}
+.top a:hover{color:var(--seal)}
+.top h1{margin:0;font:700 18px var(--f-display)}
+.top h1 em{color:var(--seal)}
+
+.stage-wrap{flex:1;display:flex;align-items:center;justify-content:center;padding:18px 16px}
+.stage{position:relative;width:100%;max-width:1040px;aspect-ratio:16/9;background:var(--card);border:1px solid var(--rule);border-radius:14px;box-shadow:0 20px 50px -30px rgba(0,0,0,.6);overflow:hidden}
+.stage::after{content:"";position:absolute;inset:10px;border:1px solid var(--rule);border-radius:8px;pointer-events:none;opacity:.6}
+
+/* scene layout */
+.scene{position:absolute;inset:0;padding:34px 42px 70px;display:grid;grid-template-columns:200px 1fr;gap:30px;align-items:center}
+.scene.no-left{grid-template-columns:1fr}
+.act{position:absolute;top:22px;left:42px;font:600 11px/1 var(--f-ui);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.year{position:absolute;top:14px;right:42px;font:700 40px/1 var(--f-display);color:var(--seal);font-variant-numeric:tabular-nums}
+.left{display:flex;flex-direction:column;align-items:center;gap:18px}
+.icon{font-size:96px;line-height:1;filter:drop-shadow(0 6px 10px rgba(0,0,0,.18))}
+.right h2{margin:0 0 10px;font:700 clamp(22px,3.1vw,34px)/1.15 var(--f-display);animation:up .6s both}
+.facts{list-style:none;margin:0 0 12px;padding:0}
+.facts li{position:relative;padding:4px 0 4px 22px;font-size:clamp(14px,1.55vw,18px);animation:up .5s both}
+.facts li::before{content:"";position:absolute;left:4px;top:13px;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.facts b{color:var(--seal)}
+.effect{display:inline-block;padding:9px 14px;border-left:4px solid var(--ok);background:var(--ok-soft);border-radius:4px 8px 8px 4px;font:500 clamp(13px,1.45vw,16px)/1.45 var(--f-ui);animation:up .5s both}
+.effect b{font-weight:700;color:var(--ok);letter-spacing:.04em;text-transform:uppercase;font-size:.85em;margin-right:6px}
+
+/* tension meter */
+.meter{display:flex;flex-direction:column;align-items:center;gap:6px;font:600 10px var(--f-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.tube{position:relative;width:26px;height:120px;border:2px solid var(--rule);border-radius:14px;overflow:hidden;background:var(--paper)}
+.fill{position:absolute;left:0;right:0;bottom:0;height:var(--from);background:linear-gradient(to top,var(--gold),var(--bad));animation:fill 1.6s .3s cubic-bezier(.2,.8,.2,1) forwards}
+.meter .val{font:700 15px var(--f-ui);color:var(--bad);letter-spacing:0}
+.meter.war .tube{animation:shake .5s 1.6s 3}
+.meter.war .val{color:#fff;background:var(--bad);padding:2px 8px;border-radius:4px}
+
+/* bars */
+.bars{margin:6px 0 12px;display:grid;gap:8px;animation:up .5s both}
+.bars .legend{display:flex;gap:16px;font:600 12px var(--f-ui);color:var(--ink-2)}
+.bars .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.brow{display:grid;grid-template-columns:120px 1fr;gap:10px;align-items:center;font:500 13px var(--f-ui)}
+.brow .lab{color:var(--ink-2)}
+.track{display:grid;gap:3px}
+.bar{height:16px;border-radius:3px;width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1);display:flex;align-items:center;justify-content:flex-end;padding-right:6px;color:#fff;font:600 11px var(--f-ui);white-space:nowrap;overflow:visible}
+.bar.a{background:var(--union)}.bar.b{background:var(--csa)}.bar.s{background:var(--seal)}
+.bar.win{background:var(--ok)}
+
+/* stamps */
+.stamps{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
+.stamp{border:2px solid var(--seal);color:var(--seal);padding:5px 10px;border-radius:6px;font:700 13px/1.25 var(--f-ui);background:var(--seal-soft);animation:stamp .45s both}
+.stamp small{display:block;font-weight:500;color:var(--ink-2)}
+
+/* chain */
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0 14px}
+.chain span{padding:6px 10px;border-radius:6px;background:var(--paper-2);border:1px solid var(--rule);font:600 13px var(--f-ui);animation:pop .4s both}
+.chain .arr{background:none;border:0;padding:0;color:var(--seal);font-size:18px}
+
+/* title + quiz scenes */
+.center{grid-column:1/-1;text-align:center;max-width:760px;margin:0 auto}
+.center .kicker{font:var(--f-fell);font-family:var(--f-fell);font-size:18px;color:var(--gold);animation:up .6s both}
+.center h2{font:700 clamp(30px,5vw,56px)/1.05 var(--f-display);margin:8px 0 14px;animation:up .7s .1s both}
+.center h2 em{color:var(--seal)}
+.center p{color:var(--ink-2);font-size:clamp(15px,1.7vw,19px);margin:0 0 20px;animation:up .7s .25s both}
+.big-play{border:0;background:var(--seal);color:#fff;font:600 17px var(--f-ui);padding:14px 26px;border-radius:999px;box-shadow:0 10px 24px -12px var(--seal);animation:up .7s .4s both}
+.big-play:hover{filter:brightness(1.08)}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:left;margin-top:8px}
+.choices button{border:1px solid var(--rule);background:var(--paper);border-radius:10px;padding:12px 14px;font:500 15px/1.35 var(--f-ui);animation:up .4s both}
+.choices button:hover:not(:disabled){border-color:var(--seal)}
+.choices button.right{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);font-weight:700}
+.choices button.wrong{background:var(--seal-soft);border-color:var(--bad);color:var(--bad)}
+.why{margin-top:14px;font:500 15px/1.45 var(--f-ui);color:var(--ink-2);animation:up .4s both}
+.quiz-tag{display:inline-block;background:var(--gold);color:#fff;font:700 11px var(--f-ui);letter-spacing:.14em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+.cont{margin-top:12px;border:0;background:var(--ink);color:var(--paper);padding:9px 18px;border-radius:999px;font:600 14px var(--f-ui)}
+
+/* caption */
+.caption{position:absolute;left:42px;right:42px;bottom:20px;min-height:36px;display:flex;align-items:center;justify-content:center;text-align:center;font:500 clamp(12px,1.35vw,15px)/1.35 var(--f-ui);color:var(--ink-2)}
+.caption span{background:color-mix(in srgb,var(--paper) 85%,transparent);padding:4px 10px;border-radius:6px}
+.caption.off{display:none}
+
+/* controls */
+.controls{width:100%;max-width:1040px;margin:0 auto;padding:0 16px 20px}
+.prog{display:flex;gap:3px;margin-bottom:10px}
+.prog button{flex:1;height:8px;border:0;border-radius:3px;background:var(--rule);padding:0;position:relative}
+.prog button.done{background:var(--seal);opacity:.55}
+.prog button.cur{background:var(--seal)}
+.prog button.q{background:var(--gold)}
+.prog button:hover{transform:scaleY(1.6)}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--rule);background:var(--card);border-radius:999px;padding:7px 14px;font:600 13px var(--f-ui)}
+.btn:hover{border-color:var(--seal)}
+.btn.main{background:var(--seal);border-color:var(--seal);color:#fff;min-width:96px}
+.row .spacer{flex:1}
+.row select{border:1px solid var(--rule);background:var(--card);border-radius:999px;padding:7px 10px;font:600 13px var(--f-ui);color:var(--ink)}
+.count{font:500 13px var(--f-ui);color:var(--muted)}
+.hint{font:400 12px var(--f-ui);color:var(--muted);margin-top:8px}
+
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}70%{transform:scale(1.08)}100%{opacity:1;transform:none}}
+@keyframes stamp{0%{opacity:0;transform:scale(2.2) rotate(-8deg)}60%{opacity:1;transform:scale(.95) rotate(-2deg)}100%{transform:rotate(-2deg)}}
+@keyframes roll{from{opacity:0;transform:translateX(-160px)}to{opacity:1;transform:none}}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-6px) rotate(-4deg)}40%{transform:translateX(6px) rotate(4deg)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+@keyframes rise{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
+@keyframes spin{from{opacity:0;transform:rotate(-200deg) scale(.4)}to{opacity:1;transform:none}}
+@keyframes fill{to{height:var(--to)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.a-roll{animation:roll 1s cubic-bezier(.2,.8,.2,1) both}
+.a-pop{animation:pop .7s both}
+.a-stamp{animation:stamp .7s both}
+.a-shake{animation:pop .5s both,shake .6s .5s 2}
+.a-rise{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.a-spin{animation:spin .9s cubic-bezier(.2,.8,.2,1) both}
+.a-bob{animation:pop .6s both,bob 2.4s .6s ease-in-out infinite}
+
+@media (max-width:720px){
+  .stage{aspect-ratio:auto;min-height:560px}
+  .scene{position:relative;inset:auto;grid-template-columns:1fr;gap:12px;padding:56px 22px 80px;align-items:start}
+  .left{flex-direction:row;justify-content:center;gap:26px}
+  .icon{font-size:64px}
+  .tube{height:80px}
+  .year{font-size:30px;right:22px}.act{left:22px}
+  .caption{left:16px;right:16px}
+  .choices{grid-template-columns:1fr}
+  .brow{grid-template-columns:90px 1fr}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a href="index.html#quizzes">← Back to Study Hub</a>
+  <h1>Unit 5 <em>Story Mode</em></h1>
+  <span style="width:120px"></span>
+</header>
+
+<div class="stage-wrap"><div class="stage" id="stage" aria-live="polite"></div></div>
+
+<div class="controls">
+  <div class="prog" id="prog"></div>
+  <div class="row">
+    <button class="btn" id="prev" title="Previous (←)">◀ Back</button>
+    <button class="btn main" id="play" title="Play / pause (space)">▶ Play</button>
+    <button class="btn" id="next" title="Next (→)">Next ▶</button>
+    <span class="count" id="count"></span>
+    <span class="spacer"></span>
+    <select id="jump" aria-label="Jump to chapter">
+      <option value="1">Act I · Road to War</option>
+      <option value="0">Act II · Civil War</option>
+      <option value="0">Act III · Reconstruction</option>
+    </select>
+    <select id="speed" aria-label="Speed">
+      <option value="0.9">0.9×</option><option value="1" selected>1×</option>
+      <option value="1.2">1.2×</option><option value="1.4">1.4×</option>
+    </select>
+    <button class="btn" id="mute" title="Narration on/off (m)">🔊 Voice</button>
+    <button class="btn" id="cc" title="Captions on/off (c)">CC</button>
+  </div>
+  <p class="hint">Keyboard: space = play/pause · ← → = back/next · m = voice · c = captions. Gold segments are quick-check questions.</p>
+</div>
+
+<script>
+/* ---------- SCENES ---------- */
+const S = [
+{type:"title", act:"Unit 5 · 1844–1877",
+ say:"Welcome to Unit 5. In about ten minutes, we'll watch the United States grow, crack apart, fight a civil war, and try to rebuild. Keep your eye on the tension meter. Every event pushes it higher, until it breaks."},
+
+/* ---- ACT I ---- */
+{act:"Act I · The Road to War", year:1844, icon:"🐂", anim:"roll", tension:10,
+ title:"Manifest Destiny & the Election of 1844",
+ facts:["Americans believed God meant them to spread <b>from coast to coast</b>","Democrat <b>James K. Polk</b> wins on an expansion platform","Settlers pour down the <b>Oregon Trail</b> and pressure <b>Plains Indians</b>"],
+ effect:"Expansion becomes the national agenda, and every new acre raises one question: slave or free?",
+ say:"It's 1844. Americans believe in Manifest Destiny: the idea that the nation is meant to stretch from coast to coast. James K. Polk wins the presidency promising expansion. The big effect: every new piece of land forces the same question. Will it allow slavery, or not?"},
+
+{act:"Act I · The Road to War", year:1845, icon:"⭐", anim:"spin", tension:20,
+ title:"Texas Annexed, Oregon Split",
+ facts:["<b>Texas</b> annexed in 1845, a huge new slave state","Mexico never accepted the loss, and the border is disputed","<b>Oregon Treaty</b> (1846) splits Oregon with Britain at the <b>49th parallel</b>"],
+ effect:"Annexing Texas puts the U.S. on a collision course with Mexico.",
+ say:"In 1845, Texas is annexed as a slave state. Mexico is furious, and the two countries disagree about where the border even is. Up north, Polk compromises with Britain and splits Oregon at the forty-ninth parallel. But in the south, war is coming."},
+
+{act:"Act I · The Road to War", year:1846, icon:"⚔️", anim:"shake", tension:30,
+ title:"The Mexican-American War (1846–48)",
+ facts:["Polk sends troops into the disputed zone and claims <b>“American blood on American soil”</b>","<b>Treaty of Guadalupe Hidalgo</b> (1848): Mexico cedes about <b>525,000 sq. miles</b>, including California","Critics like <b>Lincoln</b> and <b>Thoreau</b> call it a land grab for slavery"],
+ effect:"The U.S. wins a massive new territory, and immediately starts fighting over it.",
+ say:"Polk sends troops into the disputed land. When fighting breaks out, he says American blood was shed on American soil, and Congress declares war. The U.S. wins easily. In the Treaty of Guadalupe Hidalgo, Mexico gives up about half its territory, including California. Now comes the hard part: deciding what to do with it."},
+
+{act:"Act I · The Road to War", year:1846, icon:"📜", anim:"stamp", tension:42,
+ title:"The Wilmot Proviso",
+ facts:["Proposal: <b>ban slavery</b> in all land won from Mexico","Passes the House, <b>dies in the Senate</b>","Congress votes by <b>section</b> (North vs. South), not by party"],
+ effect:"First sign the parties are cracking along North–South lines. Leads to the Free Soil Party (1848).",
+ say:"Congressman David Wilmot proposes banning slavery in all the land taken from Mexico. It never becomes law. But look at how people voted. Northerners voted yes, Southerners voted no, no matter which party they belonged to. That's the warning sign. Parties are splitting by region. In 1848, the Free Soil Party forms to keep slavery out of the West."},
+
+{act:"Act I · The Road to War", year:1849, icon:"⛏️", anim:"bob", tension:50,
+ title:"The Gold Rush",
+ facts:["Gold found in 1848, and about <b>80,000 forty-niners</b> rush in by 1849","California's Native population is devastated by violence and disease","California asks to join as a <b>free state</b>, which would break the <b>15–15 Senate balance</b>"],
+ effect:"California's statehood request triggers a full-blown sectional crisis.",
+ say:"Gold is discovered in California, and tens of thousands of forty-niners rush west. Native Californians suffer horribly. California grows so fast that it asks to join the Union as a free state. Problem: the Senate is balanced, fifteen free states and fifteen slave states. California would tip it. The South threatens to leave."},
+
+{act:"Act I · The Road to War", year:1850, icon:"🤝", anim:"pop", tension:55,
+ title:"The Compromise of 1850",
+ stamps:[["California","joins as a free state"],["NM & Utah","popular sovereignty"],["D.C.","slave trade banned"],["Fugitive Slave Act","much stricter"],["Texas","border settled"]],
+ effect:"Buys about ten years of peace, but the Fugitive Slave Act turns many Northerners against slavery.",
+ say:"Henry Clay and Stephen Douglas patch things up with the Compromise of 1850. California comes in free. New Mexico and Utah get to vote on slavery themselves, which is called popular sovereignty. And the South gets a tough new Fugitive Slave Act. That last piece backfires. Now Northerners are forced to help capture people escaping slavery, and many are outraged."},
+
+{type:"quiz", act:"Quick check",
+ q:"Which part of the Compromise of 1850 made many Northerners MORE opposed to slavery?",
+ choices:["California admitted as a free state","The stricter Fugitive Slave Act","Banning the slave trade in D.C.","Settling the Texas border"], answer:1,
+ why:"The Fugitive Slave Act forced Northerners to help return people who escaped slavery. It brought slavery into their own towns, and resistance grew.",
+ say:"Quick check. Which part of the Compromise of 1850 made Northerners more opposed to slavery?"},
+
+{act:"Act I · The Road to War", year:1852, icon:"📖", anim:"rise", tension:62,
+ title:"Uncle Tom's Cabin",
+ facts:["Harriet Beecher Stowe's novel sells about <b>300,000 copies</b> in its first year","Shows Northern readers the cruelty of slavery up close","Southerners see it as lies and an attack on them"],
+ effect:"Turns antislavery from a political issue into a moral and emotional one for millions.",
+ say:"In 1852, Harriet Beecher Stowe publishes Uncle Tom's Cabin. It sells hundreds of thousands of copies. For many Northern readers, slavery stops being an abstract political argument and becomes personal and moral. Southerners call it propaganda. The two sides are now reading completely different stories about the same country."},
+
+{act:"Act I · The Road to War", year:1854, icon:"🧨", anim:"shake", tension:72,
+ title:"The Kansas-Nebraska Act",
+ facts:["Stephen Douglas lets Kansas and Nebraska choose by <b>popular sovereignty</b>","This <b>repeals the Missouri Compromise</b> line from 1820","The <b>Whig Party collapses</b>, and the <b>Republican Party</b> forms to stop slavery's spread"],
+ effect:"Destroys the Second Party System. Now there's a major party that exists only in the North.",
+ say:"Here's the big one. In 1854, Stephen Douglas pushes the Kansas-Nebraska Act. It lets settlers vote on slavery, which wipes out the old Missouri Compromise line. Northerners explode. The Whig Party falls apart, and a brand new party rises: the Republicans, whose whole goal is stopping slavery from spreading west. Remember this as a turning point."},
+
+{act:"Act I · The Road to War", year:1856, icon:"🔥", anim:"shake", tension:78,
+ title:"Bleeding Kansas",
+ facts:["Pro- and antislavery settlers flood Kansas, and violence follows","Proslavery raiders sack <b>Lawrence</b>; <b>John Brown</b> kills five at Pottawatomie","Senator <b>Charles Sumner</b> is beaten unconscious on the Senate floor"],
+ effect:"Popular sovereignty fails. Violence spreads even to Congress.",
+ say:"Popular sovereignty turns Kansas into a battleground. Both sides rush settlers in to win the vote. Proslavery raiders attack the town of Lawrence, and abolitionist John Brown murders five proslavery men. Even in the Senate, Congressman Preston Brooks beats Senator Charles Sumner with a cane. Letting people vote on slavery didn't calm things down. It made them violent."},
+
+{act:"Act I · The Road to War", year:1857, icon:"⚖️", anim:"stamp", tension:85,
+ title:"Dred Scott v. Sandford",
+ facts:["Chief Justice <b>Taney</b>: Black Americans are <b>not citizens</b>","Congress <b>cannot ban slavery</b> in the territories","The Missouri Compromise was unconstitutional all along"],
+ effect:"Republicans' main goal is now declared unconstitutional. Northerners fear slavery could spread anywhere.",
+ say:"In 1857, the Supreme Court rules in Dred Scott versus Sandford. Chief Justice Taney says Black Americans are not citizens, and that Congress has no power to ban slavery in the territories. That means the Republican Party's main goal is supposedly unconstitutional. Northerners now worry about a Slave Power conspiracy that could spread slavery everywhere."},
+
+{act:"Act I · The Road to War", year:1858, icon:"🎤", anim:"pop", tension:88,
+ title:"The Lincoln-Douglas Debates",
+ facts:["Lincoln: <b>“A house divided against itself cannot stand”</b>","<b>Freeport Doctrine</b>: Douglas says territories can still block slavery by not protecting it","Douglas wins the Senate seat but loses Southern support"],
+ effect:"Lincoln becomes a national figure, and the Democratic Party starts to split.",
+ say:"In 1858, Abraham Lincoln runs for Senate against Stephen Douglas in Illinois. Lincoln warns that a house divided against itself cannot stand. Douglas answers with the Freeport Doctrine: territories can still keep slavery out by refusing to protect it. Douglas wins the seat, but Southern Democrats are angry with him. And Lincoln is now famous."},
+
+{act:"Act I · The Road to War", year:1859, icon:"🔔", anim:"shake", tension:93,
+ title:"John Brown's Raid on Harpers Ferry",
+ facts:["Brown attacks a federal arsenal hoping to start a slave uprising","Captured and <b>hanged</b>, he is called a martyr by some Northerners","Southerners conclude the North wants to destroy them"],
+ effect:"Southern fear peaks. Many now see secession as self-defense.",
+ say:"In 1859, John Brown raids the federal arsenal at Harpers Ferry, hoping to arm enslaved people for a revolt. He fails and is hanged. But some Northerners praise him as a martyr. To white Southerners, that proves the North wants them dead. Talk of secession gets serious."},
+
+{act:"Act I · The Road to War", year:1860, icon:"🗳️", anim:"stamp", tension:97,
+ title:"The Election of 1860",
+ single:{title:"Popular vote", rows:[["Lincoln (Rep.)",40,"40%",1],["Douglas (N. Dem.)",29,"29%"],["Breckinridge (S. Dem.)",18,"18%"],["Bell (Const. Union)",13,"13%"]]},
+ facts:["Democrats split in two, so <b>Lincoln wins with about 40%</b>","He's <b>not even on the ballot</b> in most Southern states","<b>South Carolina secedes</b> in December, and six more follow by February 1861"],
+ effect:"The South leaves the Union and forms the Confederacy under Jefferson Davis.",
+ say:"1860. The Democrats split into Northern and Southern halves, and four candidates run. Lincoln wins with only about forty percent of the vote, and without a single Southern electoral vote. To the South, that means they've lost power for good. In December, South Carolina secedes. Six more states follow, and they form the Confederate States of America."},
+
+{act:"Act I · The Road to War", year:1861, icon:"💥", anim:"shake", tension:100, war:true,
+ title:"Fort Sumter: The War Begins",
+ facts:["April 12, 1861: Confederates fire on <b>Fort Sumter</b> in Charleston","Lincoln calls for <b>75,000 volunteers</b>, and four more states secede","Border states (<b>MD, DE, KY, MO</b>) stay in the Union"],
+ effect:"The tension meter breaks. Seventeen years of compromise end in civil war.",
+ say:"April 1861. Confederate guns fire on Fort Sumter. Lincoln calls for seventy-five thousand volunteers, and four more Southern states join the Confederacy. The tension meter has broken. After seventeen years of failed compromises, the nation goes to war."},
+
+{type:"quiz", act:"Quick check",
+ q:"Why did the Kansas-Nebraska Act (1854) cause such a political explosion?",
+ choices:["It admitted California as a free state","It repealed the Missouri Compromise line, opening northern land to slavery","It ended the Mexican-American War","It created the Confederacy"], answer:1,
+ why:"By using popular sovereignty, it erased the 36°30′ line, so slavery could spread to land that had been free since 1820. The Whigs collapsed and the Republican Party was born.",
+ say:"Quick check. Why did the Kansas-Nebraska Act cause such a political explosion?"},
+
+/* ---- ACT II ---- */
+{act:"Act II · The Civil War", year:1861, icon:"🏭", anim:"rise",
+ title:"North vs. South: Who Has the Edge?",
+ bars:{a:"Union",b:"Confederacy",rows:[["Population",22,9,"22M","9M"],["Factory output",90,10,"~90%","~10%"],["Railroads",70,30,"~70%","~30%"]]},
+ facts:["South's advantages: fighting on <b>home ground</b>, great generals like <b>Robert E. Lee</b>","South hopes Britain and France will help because they need its cotton"],
+ effect:"The Union's industry and numbers matter more the longer the war goes on.",
+ say:"Who has the advantage? The Union has far more people, about ninety percent of the factories, and most of the railroads. The Confederacy has excellent generals like Robert E. Lee, and it only has to defend its home ground, not conquer anything. It also hopes Britain and France will help, because they need Southern cotton. The longer the war lasts, the more the North's advantages matter."},
+
+{act:"Act II · The Civil War", year:1862, icon:"🐍", anim:"roll",
+ title:"Anaconda Plan & Bloody Stalemate",
+ facts:["<b>Anaconda Plan</b>: blockade Southern ports and seize the Mississippi to squeeze the South","Early Confederate wins, like <b>Bull Run</b>, crush hopes of a quick war","<b>Antietam</b> (Sept. 1862): the bloodiest single day in U.S. history, and Lee is stopped"],
+ effect:"Antietam gives Lincoln the victory he needs to announce emancipation.",
+ say:"The Union strategy is the Anaconda Plan: blockade the coast and take the Mississippi River to slowly strangle the South. Early battles go badly for the Union, and everyone realizes this will be a long war. Then, in September 1862, the Union stops Lee at Antietam. It's the bloodiest single day in American history, and it gives Lincoln the opening he's been waiting for."},
+
+{act:"Act II · The Civil War", year:1863, icon:"⛓️", anim:"stamp",
+ title:"The Emancipation Proclamation",
+ facts:["Takes effect <b>January 1, 1863</b>","Frees enslaved people <b>only in Confederate areas</b>, not in loyal border states","Lets the Union recruit <b>Black soldiers</b>"],
+ effect:"The war is now about ending slavery, which keeps Britain and France out and weakens the South's labor force.",
+ say:"On January first, 1863, the Emancipation Proclamation takes effect. Lincoln frames it as a war measure. It frees enslaved people only in areas in rebellion, not in the border states he needs to keep loyal. But it changes the meaning of the war. Now it's a war against slavery. Britain and France, which had already abolished slavery, won't side with the South. And enslaved people flee to Union lines by the thousands."},
+
+{act:"Act II · The Civil War", year:1863, icon:"🎖️", anim:"rise",
+ title:"Black Soldiers Fight for Freedom",
+ facts:["About <b>180,000 Black men</b> serve in the Union Army, roughly 10%","The <b>54th Massachusetts</b> charges Fort Wagner","Paid less than white soldiers until 1864; massacred at <b>Fort Pillow</b>"],
+ effect:"Black military service strengthens the case for citizenship after the war.",
+ say:"About one hundred eighty thousand Black men serve in the Union Army, around ten percent of the force. Units like the fifty-fourth Massachusetts prove their courage at Fort Wagner. They face lower pay and brutal treatment when captured, as in the massacre at Fort Pillow. Their service becomes a powerful argument for Black citizenship after the war."},
+
+{act:"Act II · The Civil War", year:1862, icon:"🏛️", anim:"pop",
+ title:"Government Grows on the Home Front",
+ stamps:[["Homestead Act","160 acres of free western land"],["Pacific Railway Act","transcontinental railroad"],["Morrill Act","land-grant colleges"],["Income tax & greenbacks","pay for the war"],["The draft (1863)","NYC Draft Riots"]],
+ effect:"With Southern Democrats gone, Republicans expand federal power and push the economy west.",
+ say:"With Southern Democrats out of Congress, Republicans pass a wave of laws. The Homestead Act gives settlers free western land. The Pacific Railway Act starts the transcontinental railroad. There's a new income tax, paper money called greenbacks, and the first national draft. The draft lets rich men pay their way out, which helps set off the violent New York City draft riots in 1863. The federal government is bigger than ever."},
+
+{act:"Act II · The Civil War", year:1863, icon:"🏳️", anim:"shake",
+ title:"The Turning Point: Gettysburg & Vicksburg",
+ facts:["<b>Gettysburg</b> (July 1–3): Lee's invasion of the North fails","<b>Vicksburg</b> falls July 4, so the Union controls the Mississippi","Lincoln's <b>Gettysburg Address</b> redefines the war as a “new birth of freedom”"],
+ effect:"The Confederacy is split in two and can never invade the North again.",
+ say:"July 1863 is the turning point. At Gettysburg, Lee's invasion of the North is turned back. The next day, Vicksburg surrenders, giving the Union control of the Mississippi and cutting the Confederacy in half. That fall, Lincoln's Gettysburg Address calls the war a new birth of freedom."},
+
+{act:"Act II · The Civil War", year:1865, icon:"🕊️", anim:"rise",
+ title:"Total War & Union Victory",
+ facts:["<b>Sherman</b> takes Atlanta, which helps <b>Lincoln win reelection</b> in 1864, then marches to the sea","<b>Total war</b>: destroying the South's resources and will to fight","Lee surrenders at <b>Appomattox</b> (April 1865); Lincoln is assassinated days later"],
+ effect:"About 700,000 dead. Slavery is ended by the 13th Amendment (1865). The Union survives.",
+ say:"In 1864, General Sherman captures Atlanta, and the good news helps Lincoln win reelection. Sherman then marches to the sea, destroying railroads, farms, and supplies. That's total war. In April 1865, Lee surrenders to Grant at Appomattox. Five days later, Lincoln is assassinated. About seven hundred thousand people have died. The thirteenth Amendment abolishes slavery. Now the country has to figure out what comes next."},
+
+{type:"quiz", act:"Quick check",
+ q:"Why did Lincoln issue the Emancipation Proclamation as a “war measure” that applied only to Confederate areas?",
+ choices:["He didn't believe slavery was wrong","To weaken the Confederacy while keeping the border states loyal","Because the Supreme Court ordered him to","To end the war immediately"], answer:1,
+ why:"As a war measure, it hit the South's labor force and kept Britain and France out, without pushing slaveholding border states like Kentucky into the Confederacy.",
+ say:"Quick check. Why did Lincoln issue the Emancipation Proclamation as a war measure that applied only to Confederate areas?"},
+
+/* ---- ACT III ---- */
+{act:"Act III · Reconstruction", year:1865, icon:"🔨", anim:"pop",
+ title:"Whose Plan? Lincoln, Johnson, or Congress",
+ chain:["Lincoln: 10% Plan (lenient)","Johnson: pardons, Black Codes","Radical Republicans take over","Reconstruction Acts (1867)"],
+ facts:["Southern states pass <b>Black Codes</b> to control freedpeople","Congress divides the South into <b>5 military districts</b>","Johnson is <b>impeached</b> in 1868 and survives by one vote"],
+ effect:"Congress, not the president, controls Reconstruction, and federal power reaches into the South.",
+ say:"Reconstruction starts with a fight over who's in charge. Lincoln wanted a lenient plan. His successor, Andrew Johnson, pardons former Confederates and lets Southern states pass Black Codes that nearly recreate slavery. Radical Republicans in Congress take over. The Reconstruction Acts of 1867 put the South under military rule. Johnson resists, and he's impeached, surviving by a single vote."},
+
+{act:"Act III · Reconstruction", year:1868, icon:"🗽", anim:"stamp",
+ title:"The Reconstruction Amendments",
+ stamps:[["13th (1865)","abolishes slavery"],["14th (1868)","citizenship + equal protection"],["15th (1870)","no voting ban by race"]],
+ facts:["The <b>Freedmen's Bureau</b> builds schools and helps freedpeople","About <b>2,000 Black men</b> hold office, like Senator <b>Hiram Revels</b>","Women's rights activists split because the 15th leaves out women"],
+ effect:"Rewrites the Constitution around equal citizenship, the base of later civil rights cases.",
+ say:"Three amendments remake the Constitution. The thirteenth ends slavery. The fourteenth makes everyone born here a citizen with equal protection of the laws. The fifteenth says you can't be denied the vote because of race. The Freedmen's Bureau opens schools, and about two thousand Black men hold public office, including Senator Hiram Revels. Some women's rights leaders feel betrayed, since the fifteenth Amendment leaves women out."},
+
+{act:"Act III · Reconstruction", year:1871, icon:"👻", anim:"shake",
+ title:"Backlash: Sharecropping & the Klan",
+ facts:["Without land, many freedpeople fall into <b>sharecropping</b> and debt","The <b>Ku Klux Klan</b> uses terror to stop Black voting","Enforcement Acts fight back, but the <b>Panic of 1873</b> drains Northern interest"],
+ effect:"White “Redeemer” Democrats retake Southern governments one state at a time.",
+ say:"Freedom without land leaves many freedpeople stuck in sharecropping, farming someone else's land and sinking into debt. The Ku Klux Klan uses terror and murder to keep Black Southerners from voting. Congress passes the Enforcement Acts, but after the Panic of 1873, Northerners care more about the economy. White Democrats called Redeemers take back Southern states one by one."},
+
+{act:"Act III · Reconstruction", year:1877, icon:"🚂", anim:"roll",
+ title:"The Compromise of 1877",
+ facts:["The disputed election of 1876: Hayes (R) vs. Tilden (D)","Deal: <b>Hayes becomes president</b>, and <b>federal troops leave the South</b>","Reconstruction ends; Jim Crow segregation follows"],
+ effect:"The Union is restored, but the promise of equal rights is abandoned for almost a century.",
+ say:"The election of 1876 is too close to call. In the Compromise of 1877, Republicans get the presidency for Rutherford B. Hayes, and in exchange the last federal troops leave the South. Reconstruction is over. The Union survived and slavery was gone, but the promise of equality was abandoned until the civil rights movement nearly a century later."},
+
+{type:"quiz", act:"Quick check",
+ q:"What event is usually said to END Reconstruction?",
+ choices:["The 15th Amendment","Johnson's impeachment","The Compromise of 1877","The Panic of 1873"], answer:2,
+ why:"In the Compromise of 1877, Hayes got the presidency and federal troops were pulled out of the South, so Redeemer governments took full control.",
+ say:"Last quick check. What event is usually said to end Reconstruction?"},
+
+{type:"recap", act:"The whole unit in one chain",
+ chain:["Expansion","Mexican Cession","Slave or free?","Compromises fail","Parties split by section","Lincoln elected","Secession","Civil War","Emancipation","Reconstruction","Backlash & 1877"],
+ say:"Here's the whole unit in one chain. Expansion brought new land. New land raised the question of slavery. Every compromise failed, the parties split by region, Lincoln's election triggered secession, and the war followed. The war ended slavery, Reconstruction tried to build equal citizenship, and backlash ended it in 1877. If you can explain each arrow in that chain, you're ready for the test. Good luck!"}
+];
+
+/* ---------- STATE ---------- */
+const $ = s => document.querySelector(s);
+const stage = $("#stage"), prog = $("#prog");
+let i = 0, playing = false, token = 0, timer = null, safety = null;
+let muted = false, speed = 1, captions = true, lastYear = 1844, lastTension = 0;
+const synth = window.speechSynthesis;
+let voice = null;
+function pickVoice(){
+  if(!synth) return;
+  const vs = synth.getVoices().filter(v => /^en(-|_)/i.test(v.lang));
+  const pref = ["Samantha","Google US English","Alex","Daniel","Karen","Microsoft Aria","Microsoft Jenny","Microsoft Guy"];
+  voice = pref.map(n => vs.find(v => v.name.includes(n))).find(Boolean) || vs.find(v=>/en-US/i.test(v.lang)) || vs[0] || null;
+}
+if(synth){ pickVoice(); synth.onvoiceschanged = pickVoice; } else { muted = true; }
+
+/* jump menu: first scene of each act */
+const acts = ["Act I","Act II","Act III"];
+[...$("#jump").options].forEach((o,k)=>{ o.value = S.findIndex(s => (s.act||"").startsWith(acts[k]+" ")); });
+
+/* progress bar */
+S.forEach((s,k)=>{
+  const b = document.createElement("button");
+  b.title = s.title || s.q || s.act;
+  if(s.type==="quiz") b.classList.add("q");
+  b.onclick = () => go(k);
+  prog.appendChild(b);
+});
+
+/* ---------- RENDER ---------- */
+function esc(t){ return t; } // content is authored here, trusted
+function render(){
+  const s = S[i];
+  [...prog.children].forEach((b,k)=>{ b.classList.toggle("cur",k===i); b.classList.toggle("done",k<i); });
+  $("#count").textContent = `${i+1} / ${S.length}`;
+  const jo = [...$("#jump").options]; let cur = jo[0];
+  jo.forEach(o => { if(i >= +o.value) cur = o; }); $("#jump").value = cur.value;
+  let html = "";
+  if(s.type==="title"){
+    html = `<div class="scene no-left"><div class="center">
+      <div class="kicker">APUSH · Period 5</div>
+      <h2>Expansion, <em>War</em>, and Reconstruction</h2>
+      <p>1844–1877 · 3 acts · about 10 minutes · narrated</p>
+      <button class="big-play" id="bigplay">▶ Start the story</button>
+    </div></div>`;
+  } else if(s.type==="quiz"){
+    html = `<div class="act">${s.act}</div><div class="scene no-left"><div class="center">
+      <span class="quiz-tag">Quick check</span>
+      <h2 style="font-size:clamp(20px,2.8vw,30px);line-height:1.25">${s.q}</h2>
+      <div class="choices">${s.choices.map((c,k)=>`<button data-k="${k}" style="animation-delay:${.15+k*.08}s">${String.fromCharCode(65+k)}. ${c}</button>`).join("")}</div>
+      <div id="why"></div></div></div>`;
+  } else if(s.type==="recap"){
+    html = `<div class="act">${s.act}</div><div class="scene no-left"><div class="center">
+      <div class="kicker">Recap</div>
+      <h2 style="font-size:clamp(24px,3.4vw,38px)">If you can explain every arrow, you're ready.</h2>
+      <div class="chain" style="justify-content:center">${chain(s.chain,.35)}</div>
+      <p style="margin-top:6px"><a href="index.html#quizzes" style="color:var(--seal);font-weight:600">→ Practice with flashcards & quizzes</a></p>
+    </div></div>`;
+  } else {
+    let d = .35; const step = () => (d += .45).toFixed(2);
+    const meter = s.tension!=null ? `<div class="meter ${s.war?"war":""}"><span>Tension</span>
+      <div class="tube"><div class="fill" style="--from:${lastTension}%;--to:${s.tension}%"></div></div>
+      <span class="val">${s.war?"WAR":s.tension+"%"}</span></div>` : "";
+    let body = "";
+    if(s.chain) body += `<div class="chain">${chain(s.chain,d)}</div>`, d += s.chain.length*.25;
+    if(s.stamps) body += `<div class="stamps">${s.stamps.map(([a,b])=>`<div class="stamp" style="animation-delay:${step()}s">${a}<small>${b}</small></div>`).join("")}</div>`;
+    if(s.bars) body += `<div class="bars" style="animation-delay:${step()}s"><div class="legend"><span><i style="background:var(--union)"></i>${s.bars.a}</span><span><i style="background:var(--csa)"></i>${s.bars.b}</span></div>
+      ${s.bars.rows.map(([l,a,b,at,bt])=>`<div class="brow"><span class="lab">${l}</span><div class="track"><div class="bar a" data-w="${a}">${at}</div><div class="bar b" data-w="${b}">${bt}</div></div></div>`).join("")}</div>`;
+    if(s.single) body += `<div class="bars" style="animation-delay:${step()}s"><div class="legend"><span>${s.single.title}</span></div>
+      ${s.single.rows.map(([l,v,t,w])=>`<div class="brow"><span class="lab">${l}</span><div class="track"><div class="bar ${w?"win":"s"}" data-w="${v*2}">${t}</div></div></div>`).join("")}</div>`;
+    if(s.facts) body += `<ul class="facts">${s.facts.map(f=>`<li style="animation-delay:${step()}s">${f}</li>`).join("")}</ul>`;
+    if(s.effect) body += `<div class="effect" style="animation-delay:${step()}s"><b>Effect</b>${s.effect}</div>`;
+    html = `<div class="act">${s.act}</div><div class="year" id="year">${lastYear}</div>
+      <div class="scene"><div class="left"><div class="icon a-${s.anim||"pop"}">${s.icon}</div>${meter}</div>
+      <div class="right"><h2>${s.title}</h2>${body}</div></div>`;
+  }
+  html += `<div class="caption ${captions?"":"off"}" id="cap"></div>`;
+  stage.innerHTML = html;
+
+  if(s.year){ countYear(lastYear, s.year); lastYear = s.year; }
+  if(s.tension!=null) lastTension = s.tension;
+  setTimeout(()=>stage.querySelectorAll(".bar[data-w]").forEach(b=>b.style.width = b.dataset.w+"%"), 900);
+  const bp = $("#bigplay"); if(bp) bp.onclick = () => { go(1); setPlaying(true); };
+  if(s.type==="quiz") stage.querySelectorAll(".choices button").forEach(b=>b.onclick=()=>answer(+b.dataset.k));
+}
+function chain(items, d){
+  return items.map((t,k)=>`${k?`<span class="arr" style="animation-delay:${(d+k*.25-.1).toFixed(2)}s">→</span>`:""}<span style="animation-delay:${(d+k*.25).toFixed(2)}s">${t}</span>`).join("");
+}
+function countYear(a,b){
+  const el = $("#year"); if(!el) return;
+  if(a===b){ el.textContent=b; return; }
+  const t0 = performance.now(), dur = 700;
+  (function f(t){ const p = Math.min(1,(t-t0)/dur); el.textContent = Math.round(a+(b-a)*p); if(p<1) requestAnimationFrame(f); })(t0);
+}
+function setCaption(t){ const c = $("#cap"); if(c) c.innerHTML = t ? `<span>${t}</span>` : ""; }
+
+/* ---------- QUIZ ---------- */
+function answer(k){
+  const s = S[i]; if(s.answered!=null) return;
+  s.answered = k;
+  stage.querySelectorAll(".choices button").forEach((b,j)=>{
+    b.disabled = true;
+    if(j===s.answer) b.classList.add("right"); else if(j===k) b.classList.add("wrong");
+  });
+  const ok = k===s.answer;
+  $("#why").innerHTML = `<div class="why"><b style="color:${ok?"var(--ok)":"var(--bad)"}">${ok?"Correct!":"Not quite."}</b> ${s.why}</div><button class="cont" id="cont">Continue ▶</button>`;
+  $("#cont").onclick = () => { go(i+1); setPlaying(true); };
+  const line = (ok?"Correct! ":"Not quite. The answer is "+String.fromCharCode(65+s.answer)+". ") + s.why.replace(/<[^>]+>/g,"");
+  if(playing) speak(line, () => go(i+1));
+}
+
+/* ---------- NARRATION ---------- */
+function stopAudio(){ token++; clearTimeout(timer); clearTimeout(safety); if(synth) synth.cancel(); }
+function words(t){ return t.split(/\s+/).length; }
+function speak(text, done){
+  stopAudio();
+  const t = token;
+  const parts = text.match(/[^.!?]+[.!?]+["”’)]*|\S[^.!?]*$/g) || [text];
+  let n = 0;
+  const finish = () => { if(t!==token) return; setCaption(""); timer = setTimeout(()=>{ if(t===token && playing) done(); }, 700/speed); };
+  const nextPart = () => {
+    if(t!==token) return;
+    if(n>=parts.length) return finish();
+    const p = parts[n++].trim();
+    setCaption(p);
+    const est = (words(p)/2.6)/speed*1000;
+    if(muted || !synth){ timer = setTimeout(nextPart, Math.max(1600, est)); return; }
+    const u = new SpeechSynthesisUtterance(p);
+    if(voice) u.voice = voice;
+    u.rate = speed; u.pitch = 1;
+    let ended = false;
+    const end = () => { if(ended) return; ended = true; clearTimeout(safety); nextPart(); };
+    u.onend = end; u.onerror = end;
+    clearTimeout(safety); safety = setTimeout(end, est*1.6 + 3000); // some browsers drop onend
+    synth.speak(u);
+  };
+  nextPart();
+}
+function narrate(){
+  const s = S[i];
+  if(s.type==="title"){ return; }
+  if(s.type==="quiz" && s.answered==null){ speak(s.say, ()=>{}); return; } // waits for an answer
+  if(s.type==="recap"){ speak(s.say, ()=>setPlaying(false)); return; }
+  speak(s.say, () => go(i+1));
+}
+
+/* ---------- CONTROLS ---------- */
+function go(k){
+  if(k<0 || k>=S.length) { if(k>=S.length) setPlaying(false); return; }
+  stopAudio();
+  i = k;
+  if(S[i].type==="quiz") S[i].answered = null;
+  render();
+  if(playing) narrate(); else setCaption(S[i].type==="title" ? "" : (S[i].say||"").split(/(?<=[.!?])\s/)[0]);
+}
+function setPlaying(p){
+  playing = p;
+  $("#play").textContent = p ? "❚❚ Pause" : "▶ Play";
+  if(p){ if(i===0) { go(1); return; } narrate(); }
+  else { stopAudio(); }
+}
+$("#play").onclick = () => setPlaying(!playing);
+$("#prev").onclick = () => go(i-1);
+$("#next").onclick = () => go(i+1);
+$("#jump").onchange = e => go(+e.target.value);
+$("#speed").onchange = e => { speed = +e.target.value; if(playing) narrate(); };
+$("#mute").onclick = () => { muted = !muted || !synth; $("#mute").textContent = muted ? "🔇 Voice off" : "🔊 Voice"; if(playing) narrate(); };
+$("#cc").onclick = () => { captions = !captions; $("#cc").style.opacity = captions?1:.5; const c=$("#cap"); if(c) c.classList.toggle("off",!captions); };
+document.addEventListener("keydown", e => {
+  if(e.target.closest("select")) return;
+  if(e.key===" "){ e.preventDefault(); setPlaying(!playing); }
+  else if(e.key==="ArrowRight") go(i+1);
+  else if(e.key==="ArrowLeft") go(i-1);
+  else if(e.key==="m") $("#mute").click();
+  else if(e.key==="c") $("#cc").click();
+  else if(/^[1-4]$/.test(e.key) && S[i].type==="quiz") answer(+e.key-1);
+});
+window.addEventListener("pagehide", stopAudio);
+if(!synth) $("#mute").textContent = "🔇 No voice";
+render();
+</script>
+</body>
+</html>
